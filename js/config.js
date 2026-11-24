@@ -78,11 +78,11 @@ export const CONFIG = {
       ['Hamburguesa Vegana', 'Mezcla de vegetales, proteínas y granos.', '🍔🌿'],
       ['Pizza Hawaiana', 'Jamón, mozzarella, salsa napolitana y piña.', '🍕🍍'],
       ['Hamburguesa de Pescado', 'Robalo al grill con coleslaw de repollo morado y bastones de yuca.', '🍔🐟'],
-      ['Uramaki de Salmón', 'Salmón, arroz, alga nori, queso crema, aguacate, masago y ajonjolí.', '🍣🐟🥑'],
+      ['Sushi Uramaki de Salmón', 'Salmón, arroz, alga nori, queso crema, aguacate, masago y ajonjolí.', '🍣🐟🥑'],
       ['Hamburguesa Fénix', 'Carne de res con verduras y salsas de la casa, acompañada de papas rústicas.', '🍔🥩🍟'],
-      ['Tempura Roll', 'Corvina, arroz, alga nori, queso crema, aguacate, camarón, mayonesa y sriracha.', '🍣🦐'],
+      ['Sushi Tempura Roll', 'Corvina, arroz, alga nori, queso crema, aguacate, camarón, mayonesa y sriracha.', '🍣🦐'],
       ['Tacos de Pollo', 'Pollo a la parrilla, piña asada, guacamole y mojo de cebolla blanca.', '🌮🍗🍍'],
-      ['Camarón Sweet', 'Camarón, arroz, alga nori, plátano amarillo, kanikama y sweet chili.', '🍣🦐🍌'],
+      ['Sushi Camarón Sweet', 'Camarón, arroz, alga nori, plátano amarillo, kanikama y sweet chili.', '🍣🦐🍌'],
     ],
     // [nombre, nota, emojis]
     postres: [
@@ -182,12 +182,13 @@ export const CONFIG = {
   ],
 
   // Álbum compartido. Mientras `subir` esté vacío se muestra "Muy pronto".
-  // Puede ser una carpeta de Drive (con permiso de edición), un álbum compartido de Google Fotos
-  // o un Google Form con carga de archivos (ver TODO.md: "Álbum: elegir proveedor").
+  // Álbum compartido de iCloud (sitio web público activado). Para aportar fotos hace falta un
+  // Apple ID: en iPhone/iPad/Mac se abre el link y se toca "Unirse"; en Android o computador
+  // sin Apple ID solo se puede ver.
   album: {
-    subir: '',   // link donde los invitados suben sus fotos y videos
-    ver: '',     // link para ver el álbum (puede ser el mismo)
-    nota: '',    // aviso opcional bajo el botón, p. ej. 'Necesitas una cuenta de Google'
+    subir: 'https://photos.icloud.com/shared/album/03bwPGml6uVFcFAzDLTFHYtyg',
+    ver: '',     // vacío: el mismo link sirve para ver (evita dos botones iguales)
+    nota: 'En iPhone abre el álbum y toca "Unirse" para subir tus fotos y videos. Desde Android o computador puedes verlo.',
   },
 
   // Google Sheets (ver google-scripts/README.md): ranking de juegos Y elecciones del menú.

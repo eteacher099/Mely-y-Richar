@@ -27,8 +27,9 @@ trivias puntuadas por rapidez aceptadas). Probado desde el celular: puntajes y m
 - [ ] (Opcional) Reemplazar las ilustraciones SVG por arte final en alta resolución (`CONFIG.portada`)
 
 ## 🐛 Funcionalidad incompleta
-- [ ] **Álbum: elegir proveedor y pegar el link en `CONFIG.album.subir`** (y `ver` / `nota`).
-      La pantalla ya está lista: sin link muestra "Muy pronto"; con link, "Subir fotos y videos".
+- [x] **Álbum: álbum compartido de iCloud** en `CONFIG.album.subir` (2026-11-24). Solo quien
+      tenga Apple ID puede aportar; en Android se ve pero no se sube. Si eso es un problema,
+      alternativas (basta con cambiar el link):
       | Opción | Cuenta de Google | Videos | Comentario |
       |---|---|---|---|
       | Carpeta de Drive con permiso de edición | Sí | Grandes | Simple; todo queda en una carpeta |
