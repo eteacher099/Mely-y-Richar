@@ -1,6 +1,6 @@
 """Genera los personajes SVG de img/: richar.svg, mely.svg, tesla.svg y couple.svg.
 
-Las cabezas (R_HEAD, M_HEAD + M_HAT, T_HEAD) se definen una sola vez y se reutilizan en las
+Las cabezas (R_HEAD, M_HEAD + M_TIARA y el velo m_veil(), T_HEAD) se definen una sola vez y se reutilizan en las
 figuras de cuerpo entero y en el retrato de la portada. Para cambiar un rasgo, edítalo aquí y ejecuta:
 
     python tools/personajes.py            # escribe en img/
@@ -135,8 +135,8 @@ M_DEFS = '''
     <radialGradient id="mIris" cx=".45" cy=".35" r=".7">
       <stop offset="0" stop-color="#a86a38"/><stop offset=".55" stop-color="#6a3a18"/><stop offset="1" stop-color="#2e170a"/>
     </radialGradient>
-    <linearGradient id="mStraw" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f6e2b4"/><stop offset="1" stop-color="#ddbd80"/>
+    <linearGradient id="mVeil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset=".5" stop-color="#fbf8fc" stop-opacity=".7"/><stop offset="1" stop-color="#f1eaf4" stop-opacity=".55"/>
     </linearGradient>
     <linearGradient id="mDress" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fffdf7"/><stop offset=".7" stop-color="#f8f1ea"/><stop offset="1" stop-color="#e9dfe9"/>
@@ -166,9 +166,10 @@ M_BACKHAIR_FULL = f'''
         <path d="{smooth([(68, 40), (78, 66), (70, 92), (82, 120)], False)}"/>
       </g>'''
 
-M_BUST_L = [(-50, -52), (-64, -30), (-64, -4), (-76, 22), (-70, 48), (-84, 76), (-80, 100), (-88, 124), (-80, 140)]
+M_BUST_L = [(-50, -52), (-64, -30), (-64, -4), (-76, 22), (-70, 48), (-84, 76), (-80, 100), (-90, 128),
+            (-82, 152), (-68, 162), (-72, 148), (-58, 140), (-48, 150), (-40, 124)]
 M_BACKHAIR_BUST = f'''
-      <path fill="url(#mHair)" d="{smooth(M_BUST_L + mirror(M_BUST_L)[::-1])}"/>
+      <path fill="url(#mHair)" d="{smooth(M_BUST_L + [(-20, 104), (20, 104)] + mirror(M_BUST_L)[::-1])}"/>
       <g fill="none" stroke="#f8e6c2" stroke-width="2.6" opacity=".9">
         <path d="{smooth([(-62, 0), (-70, 26), (-62, 52), (-76, 80), (-72, 108)], False)}"/>
         <path d="{smooth([(62, 0), (70, 26), (62, 52), (76, 80), (72, 108)], False)}"/>
@@ -219,24 +220,47 @@ M_HEAD = f'''
       <path fill="#fff" stroke="none" d="M-15 27.5C-5 33 5 33 15 27.5L13 31.5C4 34.5-4 34.5-13 31.5Z"/>
       <path fill="#ef8890" stroke="none" d="M-9 38c3-4 15-4 18 0-4 3-14 3-18 0Z"/>'''
 
-M_HAT = '''
-      <!-- sombrero de paja con cinta roja -->
-      <g transform="rotate(-10 0 -44)">
-        <ellipse cx="0" cy="-42" rx="104" ry="27" fill="url(#mStraw)"/>
-        <path fill="#c99f5e" stroke="none" opacity=".45" d="M-78-36C-50-24 50-24 78-36 50-30-50-30-78-36Z"/>
-        <g fill="none" stroke="#c9a467" stroke-width="1.2" opacity=".85">
-          <ellipse cx="0" cy="-42" rx="94" ry="23"/><ellipse cx="0" cy="-42" rx="82" ry="19"/>
+def m_veil(bottom, w=1.0):
+    """Velo de novia de tul que cae desde la coronilla por detrás del pelo hasta `bottom`
+    (coordenadas de la cabeza). `w` estrecha el velo (en el retrato no cabe tan ancho)."""
+    def sx(pts):
+        return [(x * w, y) for x, y in pts]
+    b = bottom
+    outer_l = sx([(-16, -92), (-40, -86), (-58, -66), (-74, -34), (-88, 12), (-100, 70), (-108, 130),
+                  (-112, b - 30), (-108, b), (-84, b + 8), (-58, b - 2), (-30, b + 8)])
+    outer = outer_l + [(0, b - 2)] + mirror(outer_l)[::-1]
+    inner_l = sx([(-12, -84), (-32, -78), (-48, -60), (-62, -30), (-74, 14), (-84, 70), (-90, 128),
+                  (-92, b - 46), (-80, b - 24), (-56, b - 30), (-28, b - 20)])
+    inner = inner_l + [(0, b - 28)] + mirror(inner_l)[::-1]
+    folds = ''.join(f'<path d="{smooth(sx(p), False)}"/>' for p in [
+        [(-30, -84), (-56, -20), (-74, 60), (-86, 150), (-90, b)],
+        [(30, -84), (56, -20), (74, 60), (86, 150), (90, b)],
+        [(-14, -88), (-34, -10), (-52, 90), (-62, b - 10)],
+        [(14, -88), (34, -10), (52, 90), (62, b - 10)]])
+    return f'''
+      <!-- velo de novia de tul (por detrás del pelo) -->
+      <g stroke="#cdbfd2" stroke-width="1.6">
+        <path fill="url(#mVeil)" d="{smooth(outer)}"/>
+        <path fill="#fff" fill-opacity=".35" stroke="none" d="{smooth(inner)}"/>
+        <g fill="none" stroke="#fff" stroke-width="2" opacity=".75">{folds}</g>
+      </g>'''
+
+
+M_TIARA = '''
+      <!-- tiara de perlas donde se sujeta el velo -->
+      <path fill="none" stroke="#c9a14a" stroke-width="2.4" d="M-40-54C-26-68 26-68 40-54"/>
+      <g fill="#fffaf2" stroke="#b9a7ad" stroke-width="1">
+        <circle cx="-38" cy="-56" r="2.8"/><circle cx="-28" cy="-62" r="3.2"/><circle cx="-15" cy="-66" r="3.4"/>
+        <circle cx="38" cy="-56" r="2.8"/><circle cx="28" cy="-62" r="3.2"/><circle cx="15" cy="-66" r="3.4"/>
+      </g>
+      <g stroke="#b9a7ad" stroke-width="1">
+        <g fill="#fffaf2">
+          <ellipse cx="0" cy="-77" rx="4" ry="6"/><ellipse cx="0" cy="-77" rx="4" ry="6" transform="rotate(72 0 -70)"/>
+          <ellipse cx="0" cy="-77" rx="4" ry="6" transform="rotate(144 0 -70)"/>
+          <ellipse cx="0" cy="-77" rx="4" ry="6" transform="rotate(216 0 -70)"/>
+          <ellipse cx="0" cy="-77" rx="4" ry="6" transform="rotate(288 0 -70)"/>
         </g>
-        <path fill="url(#mStraw)" d="M-50-46C-54-98 54-98 50-46C30-38-30-38-50-46Z"/>
-        <path fill="none" stroke="#c9a467" stroke-width="1.2" opacity=".85" d="M-42-80C-20-88 20-88 42-80M-46-70C-22-76 22-76 46-70"/>
-        <path fill="#d23b35" d="M-50-62C-22-55 22-55 50-62L50-48C22-41-22-41-50-48Z"/>
-        <path fill="none" stroke="#f2726a" stroke-width="1.6" stroke-opacity=".8" d="M-44-57C-18-51 18-51 44-57"/>
-        <g fill="#d23b35">
-          <path d="M48-55C60-72 78-66 72-54 78-42 60-38 48-55Z"/>
-          <path d="M48-55C44-36 52-24 62-20L66-27C56-31 52-40 52-53Z"/>
-          <path d="M50-55C62-42 72-36 82-34L82-27C70-27 56-36 48-50Z"/>
-          <circle cx="49" cy="-55" r="5.5"/>
-        </g>
+        <circle cx="0" cy="-70" r="3.4" fill="#f1c24a" stroke="#b8862a"/>
       </g>'''
 
 # ---------------------------------------------------------------- Tesla
@@ -369,7 +393,7 @@ open(OUT / 'richar.svg', 'w', encoding='utf-8').write(svg('0 0 220 400', 'Richar
 M_BODY_FULL = f'''
   <ellipse cx="110" cy="388" rx="64" ry="8" fill="#000" fill-opacity=".12"/>
   <g stroke="{INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-    <g transform="translate(110 132) scale(.9)">{M_BACKHAIR_FULL}
+    <g transform="translate(110 132) scale(.9)">{m_veil(236)}{M_BACKHAIR_FULL}
     </g>
     <!-- piernas y sandalias -->
     <path fill="url(#mSkin)" d="M88 350h16l-1 26h-14ZM116 350h16l-1 26h-14Z"/>
@@ -389,7 +413,7 @@ M_BODY_FULL = f'''
   </g>
   <g stroke="{INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" transform="translate(110 132) scale(.9)">
 {M_HEAD}
-{M_HAT}
+{M_TIARA}
   </g>
 '''
 open(OUT / 'mely.svg', 'w', encoding='utf-8').write(svg('0 0 220 400', 'Mely', M_DEFS, M_BODY_FULL))
@@ -428,13 +452,16 @@ C_BODY = f'''
   </g>
   <g stroke="{INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
     <!-- Mely: pelo de atrás y cuerpo -->
-    <g transform="translate(280 168) rotate(-6)">{M_BACKHAIR_BUST}
+    <g transform="translate(280 168) rotate(-6)">{m_veil(230, .88)}{M_BACKHAIR_BUST}
     </g>
-    <path fill="url(#mSkin)" d="M262 222h24v24h-24Z"/>
-    <path fill="url(#mSkin)" d="M210 380c0-56 12-110 64-120 52 10 70 64 70 120Z"/>
-    <path fill="url(#mDress)" d="M220 380c4-40 10-74 26-86 12 8 18 10 28 4 10 6 18 6 28-4 18 12 26 46 30 86Z"/>
-    <path fill="none" stroke-width="1.8" d="M246 294l4-30M302 294l-6-30"/>
-    <path fill="none" stroke="#d8cbd8" stroke-width="1.6" d="M244 330c-4 20-6 36-6 50M300 330c4 20 6 36 6 50"/>
+    <!-- cuello y hombros en una sola pieza, centrados bajo la barbilla (x≈286 con el giro de la cabeza) -->
+    <path fill="url(#mSkin)" d="M206 380C208 320 214 286 236 276 252 270 266 264 270 246L272 200H296L298 244C302 262 316 268 332 274 352 284 358 320 360 380Z"/>
+    <path fill="#e29f74" fill-opacity=".35" stroke="none" d="M272 222Q284 238 296 220V212H272Z"/>
+    <!-- vestido blanco de tiras -->
+    <path fill="url(#mDress)" d="M224 380C228 340 232 314 240 298 252 306 266 308 284 302 302 308 316 306 328 298 336 314 342 340 346 380Z"/>
+    <path fill="none" stroke-width="1.8" d="M252 304l-6-32M316 304l6-34"/>
+    <path fill="none" stroke="#e7b9c0" stroke-width="2" d="M276 310q8 5 16 0"/>
+    <path fill="none" stroke="#d8cbd8" stroke-width="1.6" d="M254 330c-4 20-6 36-6 50M314 330c4 20 6 36 6 50"/>
     <!-- Richar: camisa hawaiana -->
     <clipPath id="cShirtClip"><path d="M4 380C8 304 34 268 84 254l40-6 40 8c34 10 60 40 64 124Z"/></clipPath>
     <path fill="url(#rSkin)" d="M106 214v44c14 12 34 10 46-2v-42Z"/>
@@ -453,7 +480,7 @@ C_BODY = f'''
     <!-- Mely: cabeza -->
     <g transform="translate(280 168) rotate(-6)">
 {M_HEAD}
-{M_HAT}
+{M_TIARA}
     </g>
     <!-- Tesla al frente -->
     <path fill="url(#tFur)" d="M132 380c0-42 30-62 68-62s68 20 68 62Z"/>

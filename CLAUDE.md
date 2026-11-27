@@ -152,8 +152,8 @@ puede dibujar (comparando contra el glifo de "caja vacía" en un canvas). El niv
 suaves) según las ilustraciones de referencia de la pareja, con la ropa de "playa de boda".
 Richar: pelo oscuro ondulado con volumen, gafas de sol, barba completa recortada, camisa hawaiana
 azul con flores blancas, bermuda beige y sandalias. Mely: pelo largo ondulado de raíz castaña a
-puntas rubias, ojos cafés grandes, pecas, aretes dorados, sombrero de paja con cinta y moño rojos,
-vestido blanco de tiras. Tesla: bulldog francés negro (cabeza ancha y cuadrada, orejas de murciélago,
+puntas rubias, ojos cafés grandes, pecas, aretes dorados, velo de novia de tul (translúcido, cae
+por detrás del pelo) con tiara de perlas y florecita, vestido blanco de tiras. Tesla: bulldog francés negro (cabeza ancha y cuadrada, orejas de murciélago,
 hocico corto con pliegue sobre la nariz, belfos, lengua afuera, cuerpo robusto), cuello blanco y
 corbatín rojo (el corbatín ayuda a distinguirlo en el juego).
 **Los cuatro SVG se generan con `tools/personajes.py`** (Python, solo librería estándar): las
