@@ -187,6 +187,25 @@ M_FRONT = f'''
         <path d="M-30-40C-20-40-8-44 0-50"/>
       </g>'''
 
+# Gafas blancas con lentes en forma de corazón (tinte rosado translúcido: los ojos se siguen viendo).
+M_HEART = 'M0-8C-4-18-22-20-22-4C-22 8-8 16 0 22 8 16 22 8 22-4 22-20 4-18 0-8Z'
+M_GLASSES = f'''
+      <!-- gafas de corazón blancas -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <path fill="none" stroke="{INK}" stroke-width="6.4" d="M-4-5Q0-9 4-5M-41-6L-50-10M41-6L50-10"/>
+        <path fill="none" stroke="#fff" stroke-width="3.2" d="M-4-5Q0-9 4-5M-41-6L-50-10M41-6L50-10"/>
+        <g transform="translate(-22 1) scale(.9)">
+          <path fill="#ff8fb1" fill-opacity=".3" stroke="{INK}" stroke-width="8" d="{M_HEART}"/>
+          <path fill="none" stroke="#fff" stroke-width="4.6" d="{M_HEART}"/>
+          <path fill="#fff" fill-opacity=".55" stroke="none" d="M-15-9c2-5 6-6 9-4l-11 13c-2-3-1-6 2-9Z"/>
+        </g>
+        <g transform="translate(22 1) scale(.9)">
+          <path fill="#ff8fb1" fill-opacity=".3" stroke="{INK}" stroke-width="8" d="{M_HEART}"/>
+          <path fill="none" stroke="#fff" stroke-width="4.6" d="{M_HEART}"/>
+          <path fill="#fff" fill-opacity=".55" stroke="none" d="M-15-9c2-5 6-6 9-4l-11 13c-2-3-1-6 2-9Z"/>
+        </g>
+      </g>'''
+
 M_HEAD = f'''
       <!-- cara redonda -->
       <path fill="url(#mSkin)" d="M-50-10C-52-54-26-68 0-68S52-54 50-10C50 30 30 56 0 58S-50 30-50-10Z"/>
@@ -218,7 +237,8 @@ M_HEAD = f'''
       <!-- sonrisa grande -->
       <path fill="#8a2c35" stroke="#7a2a2a" stroke-width="1.8" d="M-17 26C-6 34 6 34 17 26 13 44-13 44-17 26Z"/>
       <path fill="#fff" stroke="none" d="M-15 27.5C-5 33 5 33 15 27.5L13 31.5C4 34.5-4 34.5-13 31.5Z"/>
-      <path fill="#ef8890" stroke="none" d="M-9 38c3-4 15-4 18 0-4 3-14 3-18 0Z"/>'''
+      <path fill="#ef8890" stroke="none" d="M-9 38c3-4 15-4 18 0-4 3-14 3-18 0Z"/>
+      {M_GLASSES}'''
 
 def m_veil(bottom, w=1.0):
     """Velo de novia de tul que cae desde la coronilla por detrás del pelo hasta `bottom`
