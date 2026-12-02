@@ -36,7 +36,7 @@ function whatsappUrl(choice) {
     `Hola, soy ${choice.nombre}.`,
     `Plato principal: ${choice.plato}`,
     `Postre: ${choice.postre}`,
-    `Alergias o restricciones: ${choice.restricciones || 'Ninguna'}`,
+    `Alergias, restricciones y bebida: ${choice.restricciones || 'Ninguna'}`,
   ].join('\n');
   return `https://wa.me/${CONFIG.menu.whatsapp}?text=${encodeURIComponent(text)}`;
 }
@@ -96,8 +96,11 @@ export default function menu() {
                   value="${esc(saved.nombre ?? player.name)}">
               </label>
               <label class="mn-field">
-                <span>Alergias, restricciones o ingredientes a tener en cuenta</span>
-                <textarea name="restricciones" maxlength="300" rows="3" placeholder="Opcional">${esc(saved.restricciones ?? '')}</textarea>
+                <span>Alergias, restricciones y tu bebida favorita 🍹</span>
+                <small>Cuéntanos si tienes alguna alergia o ingrediente que no comes, y qué licor te gusta
+                  (ron, aguardiente, vodka, tequila, whisky, cerveza, vino…) o si no tomas alcohol.</small>
+                <textarea name="restricciones" maxlength="300" rows="3"
+                  placeholder="Ej.: alergia a la canela, sin cebolla. Me gusta el ron y la cerveza.">${esc(saved.restricciones ?? '')}</textarea>
               </label>
               <button type="submit" class="mn-btn">Guardar mi elección</button>
               <p class="mn-status" id="mn-status" aria-live="polite"></p>
