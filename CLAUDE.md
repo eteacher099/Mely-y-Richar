@@ -126,7 +126,7 @@ títulos (`.sea h2::before`; se omiten si la pantalla tiene un `.view-icon`).
 Ilustraciones en `img/`, todas SVG dibujadas a mano (nítidas en cualquier pantalla):
 `couple.svg` (retrato de Mely, Richar y Tesla; portada e Historia), `mely.svg` y `richar.svg`
 (cuerpo entero; trío de pie en Wedding Game junto a Tesla), `tesla.svg` (perrito del juego
-y de Mensajes), `beach.svg` (fondo de portada, juego y carátula de la playlist) y
+y de Mensajes), `beach.svg` (fondo de portada y juego) y
 decoraciones (`sun`, `palm`, `palm-leaves`, `hibiscus`, `starfish`, `shell`, `surfboard`,
 `lighthouse`). Las decoraciones usan `<img class="deco ...">` posicionadas en CSS;
 dentro de `.sea` quedan detrás del contenido. Para usar arte final (PNG/JPG), cambiar
@@ -229,5 +229,6 @@ separador es `;` y las fórmulas con `,` dan `#ERROR!`).
 
 ## Limitaciones conocidas
 
-El bingo se guarda solo en el `localStorage` del invitado. El reproductor de la playlist es
-decorativo. Ver `TODO.md`.
+El bingo se guarda solo en el `localStorage` del invitado. El reproductor de `#playlist` es el
+embed de Spotify (iframe armado desde `CONFIG.playlist` en `views/playlist.js`): sin sesión de
+Spotify solo suenan vistas previas de 30 s, y sin internet el iframe no carga. Ver `TODO.md`.

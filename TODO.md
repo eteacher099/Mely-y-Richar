@@ -36,8 +36,8 @@ trivias puntuadas por rapidez aceptadas). Probado desde el celular: puntajes y m
       | Álbum compartido de Google Fotos | Sí | Grandes | El más cómodo en el celular; se ve como álbum |
       | Google Form con carga de archivos | Sí | Hasta el límite del Form | Ordenado por invitado (nombre + archivos) |
       | Subida vía Apps Script a Drive | No | Solo cortos (~20 MB) | Requiere permiso de Drive y más desarrollo |
-- [ ] **Reproductor**: es decorativo (el ▶ no reproduce nada). Reemplazar por el embed
-      de Spotify o quitar los controles
+- [x] **Reproductor**: reemplazado por el reproductor embebido de Spotify (2026-12-02). Sin
+      sesión de Spotify suenan vistas previas de 30 s; con sesión, las canciones completas
 - [ ] Bingo: registrar en Sheets quién completó el cartón (opcional)
 
 ## ✨ Mejoras sugeridas

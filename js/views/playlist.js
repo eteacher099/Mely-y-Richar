@@ -7,7 +7,18 @@ import { nameError } from '../components/name-gate.js';
 import { spinner } from '../components/spinner.js';
 import { sentListHtml, SEND_RESULT } from '../components/sent-list.js';
 
+/**
+ * URL del reproductor embebido de Spotify a partir del link normal de la playlist
+ * (open.spotify.com/playlist/<id>?si=… → open.spotify.com/embed/playlist/<id>).
+ * Sin sesión de Spotify suenan vistas previas de 30 s; con sesión, las canciones completas.
+ */
+const spotifyEmbed = url => {
+  const m = /open\.spotify\.com\/(playlist|album|track)\/([A-Za-z0-9]+)/.exec(url || '');
+  return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator` : '';
+};
+
 export default function playlist() {
+  const embed = spotifyEmbed(CONFIG.playlist);
   return {
     html: `
       <section class="s sea">
@@ -17,19 +28,10 @@ export default function playlist() {
         <h2>Nuestra Playlist</h2>
         <p class="sub">Dale play a la mejor banda sonora 🎵</p>
 
-        <div class="player">
-          <div class="row">
-            <div class="cover" aria-hidden="true"></div>
-            <div><b class="player-title">Nuestra Boda</b><br>${esc(coupleName)} ♡</div>
-          </div>
-          <div class="prog"><i></i></div>
-          <div class="times" aria-hidden="true"><span>0:00</span><span>-3:24</span></div>
-          <div class="ctl">
-            ${icon('shuffle', 24)}${icon('prev', 28)}
-            <button type="button" class="play" id="pl" aria-label="Reproducir">${icon('play', 30)}</button>
-            ${icon('next', 28)}${icon('repeat', 24)}
-          </div>
-        </div>
+        ${embed ? `
+        <iframe class="spotify-embed" src="${esc(embed)}" title="Playlist de la boda de ${esc(coupleName)} en Spotify"
+          height="352" loading="lazy" allowfullscreen
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}
 
         <a class="btn btn--sun spotify" href="${esc(CONFIG.playlist)}" target="_blank" rel="noopener">
           <span class="spotify-dot" aria-hidden="true">${icon('music', 16)}</span>Abrir en Spotify
@@ -55,14 +57,6 @@ export default function playlist() {
       </section>`,
 
     mount(root) {
-      const playBtn = $('#pl', root);
-      let playing = false;
-      playBtn.addEventListener('click', () => {
-        playing = !playing;
-        playBtn.innerHTML = playing ? '<b aria-hidden="true">❚❚</b>' : icon('play', 30);
-        playBtn.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
-      });
-
       const form = $('#song-form', root);
       const name = $('#sg-name', root);
       const song = $('#sg', root);

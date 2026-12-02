@@ -189,39 +189,15 @@
 .bing button.on { background: var(--sun); }
 
 /* ---------- Playlist ---------- */
-.player {
-  background: var(--navy);
-  color: #fff;
-  border-radius: 22px;
-  padding: 16px;
-  text-align: left;
+/* Reproductor embebido de Spotify (iframe); el fondo navy se ve mientras carga. */
+.spotify-embed {
+  display: block;
+  position: relative;
+  width: 100%;
   margin: 18px 0;
-}
-.player .row { display: flex; gap: 14px; align-items: center; }
-.player-title { font-size: 18px; }
-.cover {
-  width: 70px;
-  height: 70px;
-  border-radius: 10px;
-  background: linear-gradient(var(--sun), var(--coral));
-  display: grid;
-  place-items: center;
-  font-size: 34px;
-}
-.prog { height: 4px; background: #fff4; border-radius: 4px; margin: 16px 0 10px; }
-.prog i { display: block; width: 30%; height: 100%; background: #fff; border-radius: 4px; }
-.ctl { display: flex; justify-content: center; gap: 26px; align-items: center; font-size: 24px; }
-.play {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--navy);
-  display: grid;
-  place-items: center;
-  font-size: 24px;
   border: 0;
-  cursor: pointer;
+  border-radius: 14px;
+  background: var(--navy);
 }
 .suggest { margin-top: 20px; background: #fffdf8; }
 .suggest-title { display: block; margin-bottom: 14px; }
@@ -286,10 +262,6 @@
 /* Playlist */
 .pl-hibiscus { right: -12px; top: calc(var(--safe-top) + 96px); width: 92px; transform: rotate(-14deg); }
 .pl-surf { right: 6px; bottom: 54px; width: 46px; transform: rotate(16deg); }
-.player .cover { background: url("../img/beach.svg") center 78% / cover; font-size: 0; }
-.times { display: flex; justify-content: space-between; font-size: 12px; opacity: .85; margin: -6px 0 6px; }
-.ctl { color: #fff; }
-.ctl .ctl-btn { background: none; border: 0; color: inherit; padding: 0; display: grid; }
 .spotify { display: inline-flex; align-items: center; gap: 10px; }
 .spotify-dot { width: 26px; height: 26px; border-radius: 50%; background: #1DB954; display: inline-grid; place-items: center; }
 
