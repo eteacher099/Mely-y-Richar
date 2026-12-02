@@ -102,9 +102,14 @@ Hash desconocido → home. **No usar `#menu`** como ruta: choca con `<nav id="me
   toda la vista.
 - Las trivias se crean con `createQuiz({ game, title, questions, shuffle?, pick? })` (`views/quiz.js`).
   La marina usa `pick: 10`: cada partida toma 10 preguntas al azar del banco `CONFIG.marina`
-  (32 hoy) y baraja preguntas y opciones. Para agregar preguntas basta con sumarlas al banco.
-  Puntaje = suma de `answerPoints(ms)` por acierto (50 + hasta 150 por rapidez, `lib/scores.js`);
-  se envían `puntaje` (puntos), `maximo` (preguntas) y `aciertos`.
+  (32 hoy) y baraja el orden de las preguntas. **Las opciones se barajan siempre** en todas las
+  trivias (la respuesta correcta cambia de posición en cada partida). Para agregar preguntas basta
+  con sumarlas al banco.
+  Puntaje = suma de `answerPoints(ms)` por acierto (50 + hasta 150 por rapidez, `lib/scores.js`)
+  **menos `missPenalty(ms)` por error** (50 + hasta 100 por rapidez: responder sin leer sale a
+  pérdida). El marcador puede quedar negativo durante la partida, pero el puntaje final se envía
+  con mínimo 0 (el Apps Script rechaza negativos). Se envían `puntaje` (puntos), `maximo`
+  (preguntas) y `aciertos`.
 - **Nombre obligatorio** en juegos con ranking: las rutas `trivia`, `marina` y `tesla` van envueltas
   en `withPlayerName()` (`components/name-gate.js`), que muestra "¿Quién juega?" si falta; el hub
   `#juego` también bloquea los enlaces sin nombre (mínimo 2 letras, `nameError()`).

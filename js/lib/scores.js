@@ -32,6 +32,13 @@ export const speedFactor = ms => Math.max(0, 1 - ms / SPEED_WINDOW_MS);
 export const answerPoints = ms => Math.round(50 + 150 * speedFactor(ms));
 
 /**
+ * Puntos que resta un error (trivias): 50 base + hasta 100 por rapidez.
+ * Al instante = 150; 5 s = 100; 10 s o más = 50. Castiga responder sin leer: con 3 opciones,
+ * adivinar al instante da en promedio (1/3) × 200 − (2/3) × 150 ≈ −33 por pregunta.
+ */
+export const missPenalty = ms => Math.round(50 + 100 * speedFactor(ms));
+
+/**
  * Registra un puntaje. Nunca lanza.
  * @param {{game: string, score: number, max?: number, correct?: number, level?: number, durationMs?: number}} p
  *   score: puntos (lo que ordena el ranking) · max/correct: preguntas y aciertos (trivias) · level: nivel (Tesla)
