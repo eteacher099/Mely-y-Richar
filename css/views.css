@@ -464,6 +464,9 @@
   cursor: pointer;
 }
 .mn-btn:disabled { opacity: .6; cursor: progress; }
+.mn-btn--ghost { background: transparent; color: var(--mn-ink); border: 1px solid var(--mn-ink); font-size: 15px; padding: 11px; }
+.mn-other { margin-top: 14px; font-size: 14px; color: var(--mn-muted); text-align: center; }
+.mn-other[hidden] { display: none; }
 .mn-status { min-height: 1.2em; margin-top: 12px; font-size: 14px; font-weight: 700; }
 .mn-status.is-ok { color: #3f6b3f; }
 .mn-status.is-error { color: #b0402c; }

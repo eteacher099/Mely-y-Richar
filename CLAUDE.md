@@ -181,7 +181,10 @@ rasgo, edita el script y ejecuta `python tools/personajes.py`; no edites los SVG
 Flujo juegos: juego termina → `submitScore()` → `POST` (`action:'score'`) → fila en `Scores`
 → `getLeaderboard()` → ranking en `score-panel`.
 Flujo menú: `#carta` → `saveMenuChoice()` → `POST` (`action:'menu'`) → **una fila por
-invitado** (playerId) en `Menu`; la última elección reemplaza a la anterior. La pestaña
+invitado** (playerId **+ nombre**) en `Menu`: la misma persona reemplaza su elección, pero
+otro nombre en el mismo teléfono crea otra fila (botón "Elegir para otra persona"). Antes la
+clave era solo el playerId y los invitados que compartían teléfono se sobrescribían. Cada envío
+se copia además a `Menu historial` (nunca se sobrescribe). La pestaña
 `Resumen menú` la reescribe el script con **valores** (no fórmulas: en hojas en español el
 separador es `;` y las fórmulas con `,` dan `#ERROR!`).
 

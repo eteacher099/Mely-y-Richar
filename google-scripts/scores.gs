@@ -14,7 +14,9 @@
  *   POST body JSON (Content-Type: text/plain):
  *        { action: 'menu', id, playerId, nombre, plato, postre, restricciones?, token? }
  *        → { ok, saved, updated? } | { ok: false, error }
- *        Una fila por invitado (playerId) en la pestaña "Menu": la última elección reemplaza a la anterior.
+ *        Una fila por invitado (playerId + nombre) en la pestaña "Menu": si la misma persona vuelve a
+ *        elegir desde el mismo dispositivo, reemplaza su fila; otro nombre en ese teléfono = fila nueva.
+ *        Cada envío se copia también a "Menu historial" (nunca se sobrescribe).
  *        La pestaña "Resumen menú" se reescribe con valores (conteo por plato y postre,
  *        restricciones) en cada elección; también desde el menú de la hoja "Boda".
  *   POST body JSON (Content-Type: text/plain):
@@ -45,6 +47,8 @@ const GAMES = {
 const MENU_SHEET = 'Menu';
 const MENU_HEADERS = ['Fecha', 'Jugador ID', 'Nombre', 'Plato principal', 'Postre', 'Alergias / restricciones'];
 const SUMMARY_SHEET = 'Resumen menú';
+const MENU_LOG_SHEET = 'Menu historial';
+const MENU_LOG_HEADERS = ['Fecha', 'ID', 'Jugador ID', 'Nombre', 'Plato principal', 'Postre', 'Alergias / restricciones'];
 
 /**
  * Notas privadas para los novios (solo se leen en la hoja; no hay GET público).
@@ -93,11 +97,12 @@ function doPost(e) {
 function setup() {
   const sheet = getSheet_();
   refreshMenuSummary_();   // crea "Menu" y reescribe "Resumen menú" (corrige el #ERROR! de versiones con QUERY)
+  getOrCreateSheet_(getSpreadsheet_(), MENU_LOG_SHEET, MENU_LOG_HEADERS);
   Object.keys(NOTES).forEach(k => getOrCreateSheet_(getSpreadsheet_(), NOTES[k].sheet, NOTES[k].headers));
   const header = sheet.getRange(1, 1, 1, HEADERS.length);
   const current = header.getValues()[0];
   if (current.some((v, i) => v !== HEADERS[i])) header.setValues([HEADERS]).setFontWeight('bold');
-  Logger.log('Hoja lista: %s (pestañas Scores, Menu, Resumen menú, Mensajes y Canciones)', sheet.getParent().getUrl());
+  Logger.log('Hoja lista: %s (pestañas Scores, Menu, Menu historial, Resumen menú, Mensajes y Canciones)', sheet.getParent().getUrl());
 }
 
 /* ------------------------------------------------------------------ */
@@ -165,18 +170,26 @@ function saveMenu_(b) {
   if (!playerId) throw new Error('missing_player');
   if (!nombre || !plato || !postre) throw new Error('missing_fields');
 
-  const row = [new Date(), playerId, nombre, plato, postre, restricciones];
+  const now = new Date();
+  const row = [now, playerId, nombre, plato, postre, restricciones];
+  const key = nameKey_(nombre);
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    // Copia de cada envío (nunca se sobrescribe): permite recuperar elecciones anteriores.
+    getOrCreateSheet_(getSpreadsheet_(), MENU_LOG_SHEET, MENU_LOG_HEADERS)
+      .appendRow([now, cleanText_(b.id, 64), playerId, nombre, plato, postre, restricciones]);
+
+    // Una fila por invitado = mismo dispositivo Y mismo nombre. Varias personas pueden
+    // elegir desde un mismo teléfono sin borrarse entre sí.
     const sheet = ensureMenuSheets_();
     const last = sheet.getLastRow();
-    const found = last < 2 ? null : sheet.getRange(2, 2, last - 1, 1)
-      .createTextFinder(playerId).matchEntireCell(true).findNext();
-    if (found) sheet.getRange(found.getRow(), 1, 1, row.length).setValues([row]);
+    const ids = last < 2 ? [] : sheet.getRange(2, 2, last - 1, 2).getValues();
+    const idx = ids.findIndex(r => String(r[0]) === playerId && nameKey_(r[1]) === key);
+    if (idx >= 0) sheet.getRange(idx + 2, 1, 1, row.length).setValues([row]);
     else sheet.appendRow(row);
     refreshMenuSummary_();
-    return found ? { saved: true, updated: true } : { saved: true };
+    return idx >= 0 ? { saved: true, updated: true } : { saved: true };
   } finally {
     lock.releaseLock();
   }
@@ -206,6 +219,13 @@ function saveNote_(kind, b) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Nombre comparable: sin tildes, mayúsculas, espacios dobles ni el ' anti-fórmula. */
+function nameKey_(name) {
+  return String(name == null ? '' : name).replace(/^'/, '')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
 /** Crea (si falta) la pestaña "Menu". */

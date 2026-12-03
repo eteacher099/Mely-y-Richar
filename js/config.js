@@ -194,7 +194,7 @@ export const CONFIG = {
   // Google Sheets (ver google-scripts/README.md): ranking de juegos Y elecciones del menú.
   // Con endpoint vacío todo se guarda solo en el dispositivo.
   scores: {
-    endpoint: 'https://script.google.com/macros/s/AKfycbydm0rwwnSBa83FvErwo4ERHV78x_r5_GVwegC4d52PbhZh4r4yA3wVchQ_6-z5NUDrkg/exec',   // URL ".../exec" del Web App de Apps Script
+    endpoint: 'https://script.google.com/macros/s/AKfycbyLcr4pxIflvgUTDezCy7oruQOSEfvQwn96P6BKr6oc6UZSXJ5nOL-SPzDb8cGjR_WFAw/exec',   // URL ".../exec" del Web App de Apps Script
     token: '',         // opcional: debe coincidir con SCORES_TOKEN del script
     rankingSize: 10,    // cuántos puestos mostrar al terminar un juego
   },

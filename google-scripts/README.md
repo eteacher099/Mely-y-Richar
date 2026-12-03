@@ -62,7 +62,7 @@ curl -L -H "Content-Type: text/plain" \
 # Ranking
 curl -L "$URL?action=leaderboard&game=tesla&limit=5"
 
-# Guardar una elección del menú (repetirlo con el mismo playerId reemplaza la fila)
+# Guardar una elección del menú (repetirlo con el mismo playerId Y el mismo nombre reemplaza la fila)
 curl -L -H "Content-Type: text/plain" \
   -d '{"action":"menu","id":"prueba-m1","playerId":"p1","nombre":"Prueba","plato":"Poke de Salmón","postre":"Flan de Coco","restricciones":""}' \
   "$URL"
@@ -99,7 +99,9 @@ la URL cambia y hay que actualizar `js/config.js`.
 | `POST` | body JSON `{ action:'message', id, playerId, nombre, texto, token? }` | `{ ok, saved }` · `{ ok, duplicate }` · `{ ok:false, error }` |
 | `POST` | body JSON `{ action:'song', id, playerId, nombre, cancion, token? }` | `{ ok, saved }` · `{ ok, duplicate }` · `{ ok:false, error }` |
 
-Pestañas que crea el script: `Scores` (puntajes), `Menu` (una fila por invitado),
+Pestañas que crea el script: `Scores` (puntajes), `Menu` (una fila por invitado = dispositivo +
+nombre; varias personas pueden elegir desde un mismo teléfono), `Menu historial` (copia de cada
+envío del menú, nunca se sobrescribe: sirve para recuperar elecciones),
 `Resumen menú` (conteo por plato y por postre + lista de alergias/restricciones),
 `Mensajes` y `Canciones` (privados: solo los novios los leen en la hoja; nombre ≥ 2 letras,
 mensaje hasta 300 caracteres, canción hasta 100; errores `missing_name` / `missing_text`).

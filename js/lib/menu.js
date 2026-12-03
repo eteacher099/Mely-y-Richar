@@ -1,6 +1,7 @@
 /**
  * Elección del menú de la cena → Google Sheets (pestaña "Menu", una fila por invitado).
- * La última elección de cada dispositivo (playerId) reemplaza a la anterior.
+ * El invitado se identifica por dispositivo (playerId) + nombre: la misma persona reemplaza su
+ * elección; otro nombre en el mismo teléfono crea otra fila. Aquí se guarda solo la última.
  */
 import { storage } from './storage.js';
 import { player } from './player.js';

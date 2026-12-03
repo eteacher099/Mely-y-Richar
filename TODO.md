@@ -5,6 +5,9 @@ Apps Script publicado y verificado (health check, ranking con nivel y aciertos, 
 trivias puntuadas por rapidez aceptadas). Probado desde el celular: puntajes y menú llegan a la hoja.
 
 ## 🚀 Pendiente en Google Sheets / despliegue
+- [ ] **Menú compartido en un teléfono (2026-12-02):** pegar el `scores.gs` nuevo, ejecutar `setup()`
+      (crea `Menu historial`) y desplegar como *Nueva versión*. Recuperar en `Menu` las elecciones que
+      se sobrescribieron (historial de ediciones de la celda / historial de versiones de la hoja)
 - [ ] **Mensajes y canciones:** pegar el `scores.gs` nuevo, ejecutar `setup()` (crea `Mensajes` y
       `Canciones`) y desplegar como *Nueva versión* **antes** de publicar el sitio (el script actual
       responde `unknown_action` y los invitados verían "No pudimos enviarlo")

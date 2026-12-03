@@ -105,6 +105,10 @@ export default function menu() {
               <button type="submit" class="mn-btn">Guardar mi elección</button>
               <p class="mn-status" id="mn-status" aria-live="polite"></p>
               <p id="mn-wa"></p>
+              <p class="mn-other" id="mn-other" ${saved.nombre ? '' : 'hidden'}>
+                ¿Alguien más elige desde este teléfono?
+                <button type="button" class="mn-btn mn-btn--ghost" id="mn-new">Elegir para otra persona</button>
+              </p>
               <hr class="mn-rule">
               <p class="mn-lead">Nos hace mucha ilusión celebrar contigo.</p>
             </div>
@@ -117,6 +121,21 @@ export default function menu() {
       const form = $('#mn-form', root);
       const status = $('#mn-status', root);
       const wa = $('#mn-wa', root);
+      const other = $('#mn-other', root);
+
+      // Otra persona en el mismo teléfono: formulario en blanco → se guarda como fila nueva
+      // (el Apps Script identifica a cada invitado por dispositivo + nombre).
+      $('#mn-new', root).addEventListener('click', () => {
+        form.querySelectorAll('input[type=radio]').forEach(r => { r.checked = false; });
+        form.elements.nombre.value = '';
+        form.elements.restricciones.value = '';
+        status.className = 'mn-status';
+        status.textContent = '';
+        wa.innerHTML = '';
+        other.hidden = true;
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        form.elements.nombre.focus({ preventScroll: true });
+      });
 
       form.addEventListener('submit', async e => {
         e.preventDefault();
@@ -149,6 +168,7 @@ export default function menu() {
         wa.innerHTML = CONFIG.menu.whatsapp
           ? `<a class="mn-wa" href="${esc(whatsappUrl(choice))}" target="_blank" rel="noopener">Enviar también por WhatsApp</a>`
           : '';
+        other.hidden = result === 'rejected';
       });
     },
   };
